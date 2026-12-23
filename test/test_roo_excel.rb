@@ -1099,4 +1099,21 @@ Sheet 3:
     spreadsheet.default_sheet = spreadsheet.sheets.first
     assert_equal 'Task 1', spreadsheet.cell('f', 4)
   end
+
+  def test_close_with_path
+    with_spreadsheet('simple_spreadsheet') do |oo|
+      file = oo.workbook.io
+      assert_equal false, file.closed? # The file is opened before close.
+      oo.close
+      assert_equal true, file.closed?
+    end
+  end
+
+  def test_close_with_stream
+    File.open(File.join(TESTDIR, 'simple_spreadsheet.xls'), 'rb') do |io|
+      spreadsheet = ::Roo::Excel.new(io)
+      spreadsheet.close
+      assert_equal false, io.closed?
+    end
+  end
 end

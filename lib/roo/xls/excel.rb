@@ -40,12 +40,20 @@ module Roo
             raise IOError, "file #{@filename} does not exist"
           end
           @workbook = ::Spreadsheet.open(filename, mode)
+          # We need to close the file explicitly when a stream isn't
+          # given because the file is opened by us.
+          @need_io_close = true
         end
       end
 
       super(filename, options)
       @formula = {}
       @fonts = {}
+    end
+
+    def close
+      @workbook.io.close if @need_io_close
+      super
     end
 
     def worksheets

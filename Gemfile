@@ -6,7 +6,7 @@ gemspec
 if ENV['CI']
   gem 'roo', '>= 2.0.0beta1', git: 'https://github.com/roo-rb/roo.git'
 else
-  gem 'roo', '>= 2.0.0beta1', '< 3'
+  gem 'roo', '>= 4.0.1', '< 5'
 end
 
 group :test do
